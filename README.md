@@ -5,9 +5,11 @@ Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/prometheus-fast
 
 Home: https://github.com/trallnag/prometheus-fastapi-instrumentator
 
-Package license: MIT
+Package license: ISC
 
-Summary: Instrument your FastAPI with Prometheus metrics.
+Summary: Instrument your FastAPI app with Prometheus metrics
+
+Instrument your FastAPI app with Prometheus metrics
 
 Current build status
 ====================

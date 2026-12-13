@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "8.1.1"
+
+package:
+  name: prometheus-fastapi-instrumentator
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/prometheus-fastapi-instrumentator/prometheus_fastapi_instrumentator-${{ version }}.tar.gz
+  sha256: 33e74181815083d8ce7ec3da85089ed6a3d80155f0b575bc717ddc1074c095da
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - poetry-core >=2.0
+  run:
+    - python >=${{ python_min }}
+    - prometheus_client <1.0.0,>=0.8.0
+    - starlette <2.0.0,>=1.0.0
+
+tests:
+  - python:
+      imports:
+        - prometheus_fastapi_instrumentator
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/trallnag/prometheus-fastapi-instrumentator
+  license: ISC
+  license_file: LICENSE
+  summary: Instrument your FastAPI app with Prometheus metrics
+  description: |
+    Instrument your FastAPI app with Prometheus metrics
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - lsetiawan
